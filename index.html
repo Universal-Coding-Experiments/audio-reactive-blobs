@@ -1,0 +1,54 @@
+<html>
+
+<head>
+  <title>Audio Reactive Blobs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-[#0b0f14] text-[#e6eef8] font-sans flex flex-col items-center justify-center min-h-screen p-4">
+
+  <div class="relative w-full h-[60vh] max-h-[720px] min-h-[320px] overflow-hidden rounded-xl mb-6">
+    <div class="blob" id="blob0"></div>
+    <div class="blob" id="blob1"></div>
+    <div class="blob" id="blob2"></div>
+  </div>
+
+  <div class="flex flex-wrap gap-4 items-center justify-center bg-white/10 p-4 rounded-xl w-full max-w-3xl">
+    <div class="flex flex-col flex-1 min-w-[140px]">
+      <label for="upload" class="text-sm mb-1">Upload Audio</label>
+      <input type="file" id="upload" accept="audio/*"
+        class="w-full text-sm text-white bg-[#111] border border-white/20 rounded-md p-2 cursor-pointer">
+    </div>
+    <div class="flex flex-col flex-1 min-w-[140px]">
+      <label class="text-sm mb-1">Playback</label>
+      <div class="flex gap-2">
+        <button id="play" disabled class="flex-1 bg-[#111] border border-white/20 rounded-md p-2">Play</button>
+        <button id="pause" disabled class="flex-1 bg-[#111] border border-white/20 rounded-md p-2">Pause</button>
+      </div>
+    </div>
+    <div class="flex flex-col flex-1 min-w-[140px]">
+      <label for="volume" class="text-sm mb-1">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" class="w-full accent-pink-500">
+    </div>
+    <div class="flex flex-col flex-1 min-w-[140px]">
+      <label for="sensitivity" class="text-sm mb-1">Sensitivity</label>
+      <input id="sensitivity" type="range" min="0.5" max="2.0" step="0.05" value="1.0" class="w-full accent-pink-500">
+    </div>
+    <div class="flex flex-col flex-1 min-w-[140px]">
+      <label for="smooth" class="text-sm mb-1">Smoothing</label>
+      <input id="smooth" type="range" min="0.02" max="0.6" step="0.02" value="0.18" class="w-full accent-pink-500">
+    </div>
+  </div>
+
+  <div id="status" class="text-sm opacity-90 mt-4 text-center">
+    Upload audio, set volume, and click Play.
+  </div>
+
+  <audio id="player" preload="metadata" class="hidden"></audio>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+.blob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(110px, 20vmin, 240px);
+    height: clamp(110px, 20vmin, 240px);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    will-change: transform, border-radius, background;
+    pointer-events: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+#blob0 {
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+}
+
+#blob1 {
+    background: linear-gradient(135deg, #00ffc8, #c800ff);
+}
+
+#blob2 {
+    background: linear-gradient(135deg, #50c8ff, #7850ff);
+}
